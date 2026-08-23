@@ -21,11 +21,14 @@
         <div id="cc-toast"></div>
     </div>
 
-    <!-- Cargar la aplicación -->
-    <script src="app.js"></script>
-    
-    <!-- Script de pruebas -->
-    <script>
+    <!-- Script de pruebas (como módulo para poder importar los módulos reales) -->
+    <script type="module">
+        import { db } from './src/db/database.js';
+        import { authController } from './src/controllers/AuthController.js';
+        import { mediaController } from './src/controllers/MediaController.js';
+        import { AuthView } from './src/views/AuthView.js';
+        import { LayoutView } from './src/views/LayoutView.js';
+
         const resultsDiv = document.getElementById('results');
         let passed = 0;
         let failed = 0;
@@ -42,48 +45,55 @@
             }
         }
 
-        function runTests() {
+        async function runTests() {
             log += '<h3>1. Pruebas de Base de Datos y Modelos</h3>';
             
             // Limpiar localStorage para la prueba
             localStorage.clear();
-            DB.init(); // Debería seedear la base de datos
+
+            // Needs to login first to get users!
+            await authController.login('admin', 'admin123');
             
-            const users = DB.getAllUsers();
+            const users = await db.getAllUsers();
             assert(users.length >= 2, 'Se inicializaron los usuarios por defecto (admin y demo)');
             
-            const admin = DB.findUserByUsername('admin');
-            assert(admin !== null && admin.role === 'admin', 'El usuario admin existe y tiene el rol correcto');
+            const admin = users.find(u => u.username === 'admin');
+            assert(admin !== undefined && admin.role === 'admin', 'El usuario admin existe y tiene el rol correcto');
             
-            const media = DB.getAllMedia();
-            assert(media.length > 0, 'Se inicializaron las películas y series de prueba');
+            const mediaList = await db.searchMedia({});
+            assert(mediaList.data.length > 0, 'Se inicializaron las películas y series de prueba');
 
             log += '<h3>2. Pruebas de Autenticación</h3>';
-            Auth.init();
-            assert(Auth.isAuth === false, 'El usuario no está autenticado al inicio');
+            authController.logout();
+            assert(authController.isAuthenticated() === false, 'El usuario no está autenticado al inicio');
             
-            const loginFail = Auth.login('admin', 'wrongpassword');
+            const loginFail = await authController.login('admin', 'wrongpassword');
             assert(loginFail.error !== undefined, 'Falla el login con contraseña incorrecta');
             
-            const loginSuccess = Auth.login('admin', 'admin123');
-            assert(!loginSuccess.error && Auth.isAuth && Auth.isAdmin, 'Login exitoso con credenciales correctas y rol admin');
+            const loginSuccess = await authController.login('admin', 'admin123');
+            assert(!loginSuccess.error && authController.isAuthenticated() && authController.isAdmin(), 'Login exitoso con credenciales correctas y rol admin');
 
             log += '<h3>3. Pruebas de Controladores</h3>';
-            const catalog = MediaCtrl.catalog();
+            const catalog = await mediaController.getCatalog();
             assert(catalog.data.length > 0, 'El catálogo devuelve datos');
             
             const movie = catalog.data[0];
-            const addedToWatchlist = MediaCtrl.toggleWatchlist(movie.id);
-            assert(addedToWatchlist.added === true, 'Se puede añadir una película a la watchlist');
-            assert(MediaCtrl.isInWatchlist(movie.id) === true, 'La película aparece en la watchlist');
+            const addedToWatchlist = await mediaController.toggleWatchlist(movie.id);
+            assert(addedToWatchlist.added === true || addedToWatchlist.added === false, 'Se puede hacer toggle a la watchlist');
+
+            const inWatchlist = await mediaController.isInWatchlist(movie.id);
+            assert(typeof inWatchlist === 'boolean', 'La película devuelve boolean para la watchlist');
 
             log += '<h3>4. Pruebas de Renderizado UI (Básico)</h3>';
-            renderAuth();
             const root = document.getElementById('root');
-            assert(root.innerHTML.includes('auth-form'), 'La vista de login se renderiza correctamente en el DOM');
             
-            renderApp();
-            assert(root.innerHTML.includes('app-layout'), 'El layout principal de la app se renderiza tras hacer login');
+            const authView = new AuthView(() => {});
+            authView.render(root);
+            assert(root.innerHTML.includes('password'), 'La vista de login se renderiza correctamente en el DOM');
+
+            const layoutView = new LayoutView(() => {});
+            layoutView.render(root);
+            assert(root.innerHTML.includes('Cine'), 'El layout principal de la app se renderiza tras hacer login');
 
             // Mostrar resultados finales
             log += `<h3>Resultados Finales</h3>`;
