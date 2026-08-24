@@ -11,7 +11,7 @@
  */
 
 import { createServer } from 'node:http';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -217,7 +217,9 @@ function seedIfEmpty() {
     const count = db.prepare('SELECT COUNT(*) AS c FROM genres').get()?.c ?? 0;
     if (count > 0) return;
 
-    const genres = ['Sci-Fi', 'Drama', 'Acción', 'Thriller', 'Fantasía', 'Terror', 'Comedia', 'Romance', 'Animación', 'Documental'];
+    const seedDataPath = join(ROOT, 'src', 'data', 'seed.json');
+    const { genres, mediaData, reviewsData } = JSON.parse(readFileSync(seedDataPath, 'utf8'));
+
     const insGenre = db.prepare('INSERT INTO genres (id, name) VALUES (?, ?)');
     genres.forEach((name, i) => insGenre.run(i + 1, name));
 
@@ -229,18 +231,7 @@ function seedIfEmpty() {
         INSERT INTO media (id, type, title, release_year, genre_ids, synopsis, director, cast, duration, age_rating, image, average_rating, review_count, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)
     `);
-    const mediaData = [
-        { type:'movie', title:'La Quinta Ola', release_year:2016, genre_ids:[1,3], synopsis:'Cuatro oleadas de devastadores ataques extraterrestres han diezmado la Tierra. Cassie Sullivan lleva una lucha solitaria por encontrar a su hermano pequeño.', director:'J Blakeson', cast:'Chloë Grace Moretz, Nick Robinson, Liev Schreiber', duration:'112 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1618666012174-83b441c0bc76?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'Interstellar', release_year:2014, genre_ids:[1,2], synopsis:'Un equipo de exploradores viaja a través de un agujero de gusano en el espacio interestelar para asegurar la supervivencia de la humanidad.', director:'Christopher Nolan', cast:'Matthew McConaughey, Anne Hathaway, Jessica Chastain', duration:'169 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'Inception', release_year:2010, genre_ids:[1,4], synopsis:'Un ladrón que roba secretos corporativos a través del uso de la tecnología de compartir sueños recibe la tarea inversa de plantar una idea en la mente de un CEO.', director:'Christopher Nolan', cast:'Leonardo DiCaprio, Elliot Page, Tom Hardy', duration:'148 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1518773553398-650c184e0bb3?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'The Matrix', release_year:1999, genre_ids:[1,3], synopsis:'Un hacker descubre que el mundo entero es una simulación diseñada por máquinas para controlar a la humanidad.', director:'Lana y Lilly Wachowski', cast:'Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss', duration:'136 min', age_rating:'R', image:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'El Padrino', release_year:1972, genre_ids:[2,4], synopsis:'El patriarca envejecido de una dinastía del crimen organizado transfiere el control de su imperio clandestino a su hijo a regañadientes.', director:'Francis Ford Coppola', cast:'Marlon Brando, Al Pacino, James Caan', duration:'175 min', age_rating:'R', image:'https://images.unsplash.com/photo-1589315486255-80f49c06180a?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'Avengers: Endgame', release_year:2019, genre_ids:[3,5], synopsis:'Tras los devastadores eventos de Infinity War, los Vengadores se reúnen para revertir las acciones de Thanos.', director:'Anthony y Joe Russo', cast:'Robert Downey Jr., Chris Evans, Scarlett Johansson', duration:'181 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1608346128025-1896b97a6fa7?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Breaking Bad', release_year:2008, genre_ids:[2,4], synopsis:'Un profesor de química con cáncer se une a un ex alumno para fabricar y vender metanfetamina con el fin de asegurar el futuro de su familia.', director:'Vince Gilligan', cast:'Bryan Cranston, Aaron Paul, Anna Gunn', duration:'45-47 min/ep', age_rating:'TV-MA', image:'https://images.unsplash.com/photo-1546960814-7f287413a1fa?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Stranger Things', release_year:2016, genre_ids:[1,6,5], synopsis:'Cuando un niño desaparece, sus amigos, su familia y la policía descubren un misterio con experimentos secretos, fuerzas sobrenaturales y una niña.', director:'Hermanos Duffer', cast:'Millie Bobby Brown, Finn Wolfhard, Winona Ryder', duration:'42-77 min/ep', age_rating:'TV-14', image:'https://images.unsplash.com/photo-1618683525164-84c47b59616e?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Game of Thrones', release_year:2011, genre_ids:[5,2,3], synopsis:'Nueve familias nobles luchan por el control de las tierras míticas de Westeros mientras una antigua amenaza regresa del norte.', director:'David Benioff, D.B. Weiss', cast:'Emilia Clarke, Peter Dinklage, Kit Harington', duration:'50-80 min/ep', age_rating:'TV-MA', image:'https://images.unsplash.com/photo-1596781427506-4b68e7ec8930?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Dark', release_year:2017, genre_ids:[1,4,2], synopsis:'Un misterio de niños desaparecidos expone una doble vida de adultos y los bucles temporales de cuatro familias interconectadas en una ciudad alemana.', director:'Baran bo Odar', cast:'Louis Hofmann, Oliver Masucci, Karoline Eichhorn', duration:'45-60 min/ep', age_rating:'TV-MA', image:'https://images.unsplash.com/photo-1519097729895-c8e874052309?q=80&w=300&auto=format&fit=crop' },
-    ];
+
     mediaData.forEach((m) => {
         const ts = now();
         insMedia.run(randomUUID(), m.type, m.title, m.release_year, JSON.stringify(m.genre_ids), m.synopsis, m.director, m.cast, m.duration, m.age_rating, m.image, ts, ts);
@@ -252,19 +243,10 @@ function seedIfEmpty() {
     const adminId = db.prepare('SELECT id FROM users WHERE username = ?').get('admin').id;
     const demoId = db.prepare('SELECT id FROM users WHERE username = ?').get('demo').id;
 
-    const reviewsData = [
-        { user: adminId, media: 'La Quinta Ola', rating: 8, comment: 'Excelente adaptación del libro. La acción es increíble.' },
-        { user: demoId,  media: 'La Quinta Ola', rating: 7, comment: 'Buena película, aunque podría tener más profundidad.' },
-        { user: adminId, media: 'Interstellar', rating: 10, comment: 'Obra maestra del cine moderno. Visualmente espectacular.' },
-        { user: demoId,  media: 'Interstellar', rating: 9, comment: 'Una de las mejores del siglo, sin duda.' },
-        { user: adminId, media: 'Inception', rating: 9, comment: 'Nolan en su máximo esplendor. Imprescindible.' },
-        { user: adminId, media: 'Breaking Bad', rating: 10, comment: 'La mejor serie de televisión jamás hecha. Punto.' },
-        { user: demoId,  media: 'Breaking Bad', rating: 10, comment: 'Bryan Cranston merecía todos los Emmy.' },
-        { user: adminId, media: 'Stranger Things', rating: 9, comment: 'Perfecta mezcla de terror y nostalgia de los 80.' },
-        { user: adminId, media: 'Game of Thrones', rating: 8, comment: 'Las primeras 6 temporadas son perfectas.' },
-    ];
+    const userMap = { admin: adminId, demo: demoId };
+
     reviewsData.forEach((r) => {
-        insReview.run(randomUUID(), r.user, byTitle[r.media], r.rating, r.comment, now());
+        insReview.run(randomUUID(), userMap[r.user], byTitle[r.media], r.rating, r.comment, now());
     });
 }
 
