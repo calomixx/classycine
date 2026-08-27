@@ -6,8 +6,8 @@
  */
 
 import { mediaController } from '../controllers/MediaController.js';
-import { authController }  from '../controllers/AuthController.js';
-import { router }          from '../Router.js';
+import { authController } from '../controllers/AuthController.js';
+import { router } from '../Router.js';
 import { showToast, renderStars, renderGenreBadges, posterHTML, formatDate, confirmAction } from '../helpers.js';
 
 // =====================================================
@@ -24,9 +24,9 @@ function mediaCardHTML(media, ui = {}) {
         <div class="card-poster">
             ${media.image ? `<img src="${media.image}" alt="${media.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="poster-fallback" style="display:none">🎬</span>` : '<span class="poster-fallback">🎬</span>'}
             <button class="card-fav-btn ${isFav ? 'active' : ''}" data-id="${media.id}" title="${isFav ? 'Quitar de Mi Lista' : 'Guardar en Mi Lista'}">${isFav ? '💖' : '🤍'}</button>
-            <div class="card-reviewed-badge ${hasReviewed?'is-reviewed':''}" title="${hasReviewed?'Has publicado una crítica sobre esta película':'Aún no has criticado esta película'}" onclick="event.stopPropagation()">
-                <input type="checkbox" disabled ${hasReviewed?'checked':''} id="chk-card-m-${media.id}">
-                <label for="chk-card-m-${media.id}">${hasReviewed?'✓ Criticada':'Sin criticar'}</label>
+            <div class="card-reviewed-badge ${hasReviewed ? 'is-reviewed' : ''}" title="${hasReviewed ? 'Has publicado una crítica sobre esta película' : 'Aún no has criticado esta película'}" onclick="event.stopPropagation()">
+                <input type="checkbox" disabled ${hasReviewed ? 'checked' : ''} id="chk-card-m-${media.id}">
+                <label for="chk-card-m-${media.id}">${hasReviewed ? '✓ Criticada' : 'Sin criticar'}</label>
             </div>
         </div>
         ${avg ? `<div class="card-badge">⭐ ${avg}</div>` : ''}
@@ -41,9 +41,9 @@ function mediaCardHTML(media, ui = {}) {
             </div>
             <div class="card-status-bar" onclick="event.stopPropagation()">
                 <select class="card-status-select status-${watchStatus}" data-id="${media.id}">
-                    <option value="no_vista" ${watchStatus==='no_vista'?'selected':''}>👁️ No vista</option>
-                    <option value="en_proceso" ${watchStatus==='en_proceso'?'selected':''}>⏳ En proceso</option>
-                    <option value="vista" ${watchStatus==='vista'?'selected':''}>✅ Vista</option>
+                    <option value="no_vista" ${watchStatus === 'no_vista' ? 'selected' : ''}>👁️ No vista</option>
+                    <option value="en_proceso" ${watchStatus === 'en_proceso' ? 'selected' : ''}>⏳ En proceso</option>
+                    <option value="vista" ${watchStatus === 'vista' ? 'selected' : ''}>✅ Vista</option>
                 </select>
             </div>
         </div>
@@ -68,6 +68,22 @@ function bindCardClicks(container) {
         });
     });
 
+    container.querySelectorAll('.hero-fav-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute('data-id');
+            const res = await mediaController.toggleWatchlist(id);
+            if (res.error) {
+                showToast(res.error, 'error');
+            } else {
+                const added = res.added;
+                btn.classList.toggle('active', added);
+                btn.innerHTML = `<i class="ti ${added ? 'ti-heart-filled' : 'ti-heart'}"></i> ${added ? 'En Mi Lista' : '+ Mi Lista'}`;
+                showToast(added ? 'Añadido a Mi Lista 💖' : 'Eliminado de Mi Lista');
+            }
+        });
+    });
+
     container.querySelectorAll('.card-status-select').forEach(sel => {
         sel.addEventListener('change', async (e) => {
             e.stopPropagation();
@@ -79,7 +95,7 @@ function bindCardClicks(container) {
             } else {
                 sel.className = `card-status-select status-${st}`;
                 const labelMap = { 'no_vista': 'No vista 👁️', 'en_proceso': 'En proceso ⏳', 'vista': 'Vista ✅' };
-                showToast(`Estado actualizado: ${labelMap[st]||st}`);
+                showToast(`Estado actualizado: ${labelMap[st] || st}`);
             }
         });
         sel.addEventListener('click', e => e.stopPropagation());
@@ -121,95 +137,140 @@ function cardUI(userUI, mediaId) {
 // =====================================================
 // HERO BACKDROPS (fondos cinematográficos de alta calidad)
 // =====================================================
-const HERO_BACKDROPS = [
-    'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&w=1600&q=80&fit=crop',
-    'https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&w=1600&q=80&fit=crop',
-    'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&w=1600&q=80&fit=crop',
-    'https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&w=1600&q=80&fit=crop'
-];
+
 
 // =====================================================
 // HOME VIEW
 // =====================================================
 export class HomeView {
     async render(container) {
-        const [top, catalog, userUI] = await Promise.all([
+        const [top, catalog, genres, userUI] = await Promise.all([
             mediaController.getTopRated(),
-            mediaController.getCatalog({ sort: 'reviews', limit: 8 }),
+            mediaController.getCatalog({ sort: 'reviews', limit: 12 }),
+            mediaController.getGenres(),
             loadUserUI()
         ]);
         const { movies: topMovies, series: topSeries } = top;
         const allMedia = catalog.data || [];
-        const heroSlides = HERO_BACKDROPS;
+        const genreMap = Object.fromEntries(genres.map(g => [g.id, g.name]));
+
+        // Seleccionar películas/series destacadas para el carrusel
+        const featured = allMedia.length > 0 ? allMedia.slice(0, 5) : [
+            { id: '1', title: 'Interstellar', type: 'movie', release_year: 2014, average_rating: 9.5, age_rating: 'PG-13', duration: '169 min', synopsis: 'Un equipo de exploradores viaja a través de un agujero de gusano en el espacio interestelar para asegurar la supervivencia de la humanidad.', image: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=800&auto=format&fit=crop', backdrop: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop', genre_ids: [1, 2] }
+        ];
+
+        // Lista de géneros visuales destacados
+        const visualGenres = [
+            { id: 1, name: 'Sci-Fi', icon: '🚀', bg: 'linear-gradient(135deg, #050b14 0%, #0f2744 100%)', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=400&auto=format&fit=crop' },
+            { id: 3, name: 'Acción', icon: '💥', bg: 'linear-gradient(135deg, #180505 0%, #440f0f 100%)', img: 'https://images.unsplash.com/photo-1568832359672-e36cf5d74f54?q=80&w=400&auto=format&fit=crop' },
+            { id: 2, name: 'Drama', icon: '🎭', bg: 'linear-gradient(135deg, #0e0518 0%, #2f0f44 100%)', img: 'https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?q=80&w=400&auto=format&fit=crop' },
+            { id: 5, name: 'Fantasía', icon: '🔮', bg: 'linear-gradient(135deg, #051813 0%, #0f4435 100%)', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&auto=format&fit=crop' },
+            { id: 4, name: 'Thriller', icon: '🕵️', bg: 'linear-gradient(135deg, #181305 0%, #44370f 100%)', img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop' },
+            { id: 6, name: 'Terror', icon: '👻', bg: 'linear-gradient(135deg, #150518 0%, #3e0f44 100%)', img: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=400&auto=format&fit=crop' }
+        ];
 
         container.innerHTML = `
-        <div>
-            <!-- HERO CARRUSEL -->
+        <div class="home-wrapper">
+            <!-- HERO CARRUSEL DINÁMICO -->
             <section class="hero-carousel" id="hero-carousel" aria-roledescription="carrusel">
                 <div class="hero-slides" id="hero-slides">
-                    ${heroSlides.map((src, i) => `
-                        <div class="hero-slide ${i === 0 ? 'is-active' : ''}"
-                             style="background-image:url('${src}')"
-                             role="img" aria-label="Fondo cinematográfico ${i + 1}"></div>
-                    `).join('')}
-                    <div class="hero-vignette"></div>
+                    ${featured.map((m, i) => {
+            const ui = cardUI(userUI, m.id);
+            const isFav = ui.isFav;
+            const avg = m.average_rating > 0 ? m.average_rating.toFixed(1) : '9.0';
+            const itemGenres = (m.genre_ids || []).map(gid => genreMap[gid]).filter(Boolean);
+            const backdropUrl = m.backdrop || m.image || 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop';
+
+            return `
+                        <div class="hero-slide ${i === 0 ? 'is-active' : ''}" data-index="${i}">
+                            <div class="hero-slide-backdrop" style="background-image:url('${backdropUrl}')"></div>
+                            <div class="hero-vignette"></div>
+                            
+                            <div class="hero-inner">
+                                <div class="hero-copy">
+                                    <div class="hero-eyebrow">
+                                        <span class="hero-type-badge">✨ ${m.type === 'movie' ? 'PELÍCULA DESTACADA' : 'SERIE DESTACADA'}</span>
+                                        ${m.age_rating ? `<span class="hero-meta-pill">${m.age_rating}</span>` : ''}
+                                        ${m.duration ? `<span class="hero-meta-pill">⏱️ ${m.duration}</span>` : ''}
+                                    </div>
+
+                                    <h1 class="hero-title">${m.title}</h1>
+
+                                    <div class="hero-meta-bar">
+                                        <span class="hero-rating-badge">⭐ ${avg}</span>
+                                        <span class="hero-year-badge">${m.release_year}</span>
+                                        <div class="hero-genre-list">
+                                            ${itemGenres.map(g => `<span class="hero-genre-tag">${g}</span>`).join('')}
+                                        </div>
+                                    </div>
+
+                                    <p class="hero-desc">${m.synopsis || 'Una destacada producción disponible en nuestro catálogo cinemático.'}</p>
+
+                                    <div class="hero-actions">
+                                        <button class="btn btn-primary hero-btn view-detail-btn" data-id="${m.id}" type="button">
+                                            <i class="ti ti-player-play-filled"></i> Ver detalles
+                                        </button>
+                                        <button class="btn btn-secondary hero-btn hero-fav-btn ${isFav ? 'active' : ''}" data-id="${m.id}" type="button">
+                                            <i class="ti ${isFav ? 'ti-heart-filled' : 'ti-heart'}"></i> ${isFav ? 'En Mi Lista' : '+ Mi Lista'}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+        }).join('')}
                 </div>
 
                 <div class="hero-orb hero-orb--cyan"></div>
                 <div class="hero-orb hero-orb--purple"></div>
 
-                <div class="hero-inner">
-                    <div class="hero-copy">
-                        <span class="hero-eyebrow hero-mono"><i class="ti ti-terminal-2"></i> CineClassify // core.runtime · v2.4.1</span>
-                        <h1 class="hero-title hero-mono">
-                            <span class="hero-kw">INIT:</span> "CineClassify" CORE.<br>
-                            Vínculos de Herencia Cinematográfica Activados.
-                        </h1>
-                        <p class="hero-desc hero-mono">Motor de Herencia Cinematográfica (CMH) instanciado. Este carrusel es una vista unificada que indexa y ordena dinámicamente el material existente (ej. 'Top Películas' objetos) y nuevos nodos agregados, aplicando filtros heredados para descubrir gemas ocultas. Las clases de películas están vinculadas con herencia estricta para una curación superior.</p>
-                        <div class="hero-actions">
-                            <button class="btn btn-primary hero-btn hero-mono" type="button" onclick="window.location.hash='/movies'">
-                                <i class="ti ti-database"></i> CONSULTAR: Catálogo Completo (GET All)
-                            </button>
-                            <button class="btn btn-secondary hero-btn hero-mono" type="button" onclick="window.location.hash='/watchlist'">
-                                <i class="ti ti-list-check"></i> GESTIONAR: Mis Listas (CRUD)
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
                 <button class="hero-nav hero-nav--prev" id="hero-prev" type="button" aria-label="Anterior"><i class="ti ti-chevron-left"></i></button>
                 <button class="hero-nav hero-nav--next" id="hero-next" type="button" aria-label="Siguiente"><i class="ti ti-chevron-right"></i></button>
 
                 <div class="hero-footer">
-                    <div class="hero-datasource hero-mono">FUENTE DE DATOS: /api/movies/curated &amp; /api/movies/recent_nodes_v2.</div>
                     <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Paginación del carrusel"></div>
                 </div>
             </section>
 
+            <!-- EXPLORAR POR GÉNEROS (CARDS ESTILO STREAMVERSE) -->
+            <div class="section-header">
+                <h2 class="section-title">🏷️ Explorar por Géneros <span>(Catálogo Popular)</span></h2>
+            </div>
+            <div class="genres-grid">
+                ${visualGenres.map(g => `
+                    <div class="genre-card" data-genre-id="${g.id}" style="background: ${g.bg}">
+                        <div class="genre-card-overlay" style="background-image:url('${g.img}')"></div>
+                        <div class="genre-card-content">
+                            <span class="genre-card-icon">${g.icon}</span>
+                            <span class="genre-card-title">${g.name}</span>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+
             <!-- TOP PELÍCULAS -->
             ${topMovies.length > 0 ? `
-            <div class="section-header">
-                <h2 class="section-title">🏆 Top Películas <span>(Vista Materializada)</span></h2>
+            <div class="section-header" style="margin-top:2.5rem">
+                <h2 class="section-title">🏆 Top Películas Destacadas</h2>
                 <button class="btn btn-secondary btn-sm" onclick="window.location.hash='/top'">Ver todo</button>
             </div>
             <div class="media-grid" id="top-movies-grid">
-                ${topMovies.slice(0,6).map(m => mediaCardHTML(m, cardUI(userUI, m.id))).join('')}
+                ${topMovies.slice(0, 6).map(m => mediaCardHTML(m, cardUI(userUI, m.id))).join('')}
             </div>` : ''}
 
             <!-- TOP SERIES -->
             ${topSeries.length > 0 ? `
-            <div class="section-header" style="margin-top:2rem">
-                <h2 class="section-title">🏆 Top Series <span>(Vista Materializada)</span></h2>
+            <div class="section-header" style="margin-top:2.5rem">
+                <h2 class="section-title">📺 Top Series Populares</h2>
                 <button class="btn btn-secondary btn-sm" onclick="window.location.hash='/top'">Ver todo</button>
             </div>
             <div class="media-grid">
-                ${topSeries.slice(0,6).map(m => mediaCardHTML(m, cardUI(userUI, m.id))).join('')}
+                ${topSeries.slice(0, 6).map(m => mediaCardHTML(m, cardUI(userUI, m.id))).join('')}
             </div>` : ''}
 
-            <!-- RECIENTES -->
-            <div class="section-header" style="margin-top:2rem">
-                <h2 class="section-title">🔥 Más Comentados</h2>
-                <button class="btn btn-secondary btn-sm" onclick="window.location.hash='/movies'">Ver catálogo</button>
+            <!-- RECIENTES Y MÁS COMENTADOS -->
+            <div class="section-header" style="margin-top:2.5rem">
+                <h2 class="section-title">🔥 Tendencias y Más Comentados</h2>
+                <button class="btn btn-secondary btn-sm" onclick="window.location.hash='/movies'">Ver catálogo completo</button>
             </div>
             <div class="media-grid">
                 ${allMedia.map(m => mediaCardHTML(m, cardUI(userUI, m.id))).join('')}
@@ -217,6 +278,22 @@ export class HomeView {
         </div>`;
 
         bindCardClicks(container);
+
+        // Bind clicks para tarjetas de género
+        container.querySelectorAll('.genre-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const genreId = card.getAttribute('data-genre-id');
+                router.navigate(`/movies`);
+                setTimeout(() => {
+                    const sel = document.getElementById('f-genre');
+                    if (sel) {
+                        sel.value = genreId;
+                        sel.dispatchEvent(new Event('change'));
+                    }
+                }, 100);
+            });
+        });
+
         this._initHeroCarousel(container);
     }
 
@@ -250,12 +327,12 @@ export class HomeView {
         }
         function nextSlide() { show(index + 1); }
         function prevSlide() { show(index - 1); }
-        function start() { stop(); timer = setInterval(nextSlide, 5000); }
+        function start() { stop(); timer = setInterval(nextSlide, 6000); }
         function stop() { if (timer) { clearInterval(timer); timer = null; } }
         function restart() { start(); }
 
-        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); restart(); });
-        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); restart(); });
+        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); restart(); });
+        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); restart(); });
         root.addEventListener('mouseenter', stop);
         root.addEventListener('mouseleave', start);
 
@@ -349,7 +426,7 @@ export class CatalogView {
 
     _renderPagination({ page, totalPages }) {
         const el = document.getElementById('catalog-pagination');
-        if (!el || totalPages <= 1) { if(el) el.innerHTML = ''; return; }
+        if (!el || totalPages <= 1) { if (el) el.innerHTML = ''; return; }
 
         const btns = [];
         for (let i = 1; i <= totalPages; i++) {
@@ -495,20 +572,20 @@ export class DetailView {
                 <div class="status-box-header">
                     <strong>👁️ Estado de reproducción (Tu Sesión):</strong>
                     <span class="status-current-label status-${watchStatus}" id="detail-status-badge">
-                        ${watchStatus==='vista'?'✅ Vista':(watchStatus==='en_proceso'?'⏳ En proceso':'👁️ No vista')}
+                        ${watchStatus === 'vista' ? '✅ Vista' : (watchStatus === 'en_proceso' ? '⏳ En proceso' : '👁️ No vista')}
                     </span>
                 </div>
                 <div class="status-btn-group">
-                    <button type="button" class="status-btn ${watchStatus==='no_vista'?'active':''}" data-status="no_vista">👁️ No vista</button>
-                    <button type="button" class="status-btn ${watchStatus==='en_proceso'?'active':''}" data-status="en_proceso">⏳ En proceso</button>
-                    <button type="button" class="status-btn ${watchStatus==='vista'?'active':''}" data-status="vista">✅ Vista</button>
+                    <button type="button" class="status-btn ${watchStatus === 'no_vista' ? 'active' : ''}" data-status="no_vista">👁️ No vista</button>
+                    <button type="button" class="status-btn ${watchStatus === 'en_proceso' ? 'active' : ''}" data-status="en_proceso">⏳ En proceso</button>
+                    <button type="button" class="status-btn ${watchStatus === 'vista' ? 'active' : ''}" data-status="vista">✅ Vista</button>
                 </div>
             </div>
 
             <!-- CASILLA DE CRÍTICA DEL USUARIO DE LA SESIÓN -->
             <div class="session-critique-card glass">
                 <label class="session-critique-label" for="detail-session-critique-chk">
-                    <input type="checkbox" id="detail-session-critique-chk" ${hasReviewed?'checked':''}>
+                    <input type="checkbox" id="detail-session-critique-chk" ${hasReviewed ? 'checked' : ''}>
                     <div class="critique-text-wrap">
                         <span class="critique-title">${hasReviewed ? '✓ Película criticada por ti (Usuario de la sesión)' : 'Casilla de Crítica (Sin criticar)'}</span>
                         <span class="critique-desc">${hasReviewed ? `Tu reseña fue registrada con ⭐ ${userReview.rating}/10.` : 'Haz clic para redactar tu opinión y marcar esta casilla.'}</span>
@@ -528,7 +605,7 @@ export class DetailView {
                             <label style="font-size:0.82rem;color:var(--text-2);font-weight:600;display:block;margin-bottom:8px">Puntuación (1-10)</label>
                             <div class="rating-stars" id="star-picker">
                                 ${[...Array(10)].map((_, i) => `
-                                    <button type="button" class="star-btn ${userReview && (i+1) <= userReview.rating ? 'active' : ''}" data-val="${i+1}">★</button>
+                                    <button type="button" class="star-btn ${userReview && (i + 1) <= userReview.rating ? 'active' : ''}" data-val="${i + 1}">★</button>
                                 `).join('')}
                             </div>
                             <input type="hidden" id="review-rating" value="${userReview?.rating || 0}">
@@ -639,7 +716,7 @@ export class DetailView {
 
         // Submit review
         document.getElementById('submit-review-btn')?.addEventListener('click', async () => {
-            const rating  = parseInt(document.getElementById('review-rating').value);
+            const rating = parseInt(document.getElementById('review-rating').value);
             const comment = document.getElementById('review-comment').value;
 
             if (!rating) { showToast('Selecciona una puntuación.', 'error'); return; }
@@ -802,7 +879,7 @@ export class TierListView {
             </div>
 
             <div class="tier-list">
-                ${['S','A','B','C','D'].map(t => `
+                ${['S', 'A', 'B', 'C', 'D'].map(t => `
                 <div class="tier-row">
                     <div class="tier-label tier-label-${t.toLowerCase()}">${t}</div>
                     <div class="tier-drop" id="tier-${t}">
@@ -821,7 +898,7 @@ export class TierListView {
 
         document.getElementById('btn-export-tier')?.addEventListener('click', () => {
             let text = "🏆 MI TIER LIST - CINECLASSIFY PRO 🏆\n\n";
-            ['S','A','B','C','D'].forEach(t => {
+            ['S', 'A', 'B', 'C', 'D'].forEach(t => {
                 const names = tiers[t].map(m => m.title);
                 text += `Tier ${t}: ${names.length ? names.join(', ') : '(Ninguno)'}\n`;
             });
@@ -969,7 +1046,7 @@ export class AdminView {
                     <div class="form-group">
                         <label>Clasificación por edades</label>
                         <select class="input-field" name="age_rating">
-                            ${['G','PG','PG-13','R','NC-17','TV-G','TV-PG','TV-14','TV-MA'].map(r => `<option ${media?.age_rating === r ? 'selected' : ''}>${r}</option>`).join('')}
+                            ${['G', 'PG', 'PG-13', 'R', 'NC-17', 'TV-G', 'TV-PG', 'TV-14', 'TV-MA'].map(r => `<option ${media?.age_rating === r ? 'selected' : ''}>${r}</option>`).join('')}
                         </select>
                     </div>
                 </div>
@@ -999,9 +1076,15 @@ export class AdminView {
                     <label>Reparto principal</label>
                     <input class="input-field" name="cast" value="${media?.cast || ''}">
                 </div>
-                <div class="form-group">
-                    <label>URL de la carátula (imagen)</label>
-                    <input class="input-field" name="image" type="url" value="${media?.image || ''}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>URL de la carátula (póster)</label>
+                        <input class="input-field" name="image" type="url" placeholder="https://..." value="${media?.image || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>URL del fondo (Backdrop Banner)</label>
+                        <input class="input-field" name="backdrop" type="url" placeholder="Opcional (usará el póster si está vacío)" value="${media?.backdrop || ''}">
+                    </div>
                 </div>
                 <p class="error-msg" id="modal-error"></p>
                 <div style="display:flex;gap:10px;justify-content:flex-end">
@@ -1019,12 +1102,14 @@ export class AdminView {
             e.preventDefault();
             const fd = new FormData(e.target);
             const genre_ids = [...e.target.querySelectorAll('[name=genre_ids]:checked')].map(c => parseInt(c.value));
+            const img = fd.get('image') || '';
+            const bg = fd.get('backdrop') || img;
             const data = {
                 title: fd.get('title'), type: fd.get('type'),
                 release_year: fd.get('release_year'), synopsis: fd.get('synopsis'),
                 director: fd.get('director'), cast: fd.get('cast'),
                 duration: fd.get('duration'), age_rating: fd.get('age_rating'),
-                image: fd.get('image'), genre_ids
+                image: img, backdrop: bg, genre_ids
             };
 
             const result = isEdit ? await mediaController.updateMedia(media.id, data) : await mediaController.createMedia(data);

@@ -226,24 +226,13 @@ function seedIfEmpty() {
     insUser.run(randomUUID(), 'demo', 'demo@cineclassify.com', simpleHash('demo123'), 'user', now());
 
     const insMedia = db.prepare(`
-        INSERT INTO media (id, type, title, release_year, genre_ids, synopsis, director, cast, duration, age_rating, image, average_rating, review_count, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)
+        INSERT INTO media (id, type, title, release_year, genre_ids, synopsis, director, cast, duration, age_rating, image, backdrop, average_rating, review_count, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)
     `);
-    const mediaData = [
-        { type:'movie', title:'La Quinta Ola', release_year:2016, genre_ids:[1,3], synopsis:'Cuatro oleadas de devastadores ataques extraterrestres han diezmado la Tierra. Cassie Sullivan lleva una lucha solitaria por encontrar a su hermano pequeño.', director:'J Blakeson', cast:'Chloë Grace Moretz, Nick Robinson, Liev Schreiber', duration:'112 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1618666012174-83b441c0bc76?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'Interstellar', release_year:2014, genre_ids:[1,2], synopsis:'Un equipo de exploradores viaja a través de un agujero de gusano en el espacio interestelar para asegurar la supervivencia de la humanidad.', director:'Christopher Nolan', cast:'Matthew McConaughey, Anne Hathaway, Jessica Chastain', duration:'169 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'Inception', release_year:2010, genre_ids:[1,4], synopsis:'Un ladrón que roba secretos corporativos a través del uso de la tecnología de compartir sueños recibe la tarea inversa de plantar una idea en la mente de un CEO.', director:'Christopher Nolan', cast:'Leonardo DiCaprio, Elliot Page, Tom Hardy', duration:'148 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1518773553398-650c184e0bb3?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'The Matrix', release_year:1999, genre_ids:[1,3], synopsis:'Un hacker descubre que el mundo entero es una simulación diseñada por máquinas para controlar a la humanidad.', director:'Lana y Lilly Wachowski', cast:'Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss', duration:'136 min', age_rating:'R', image:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'El Padrino', release_year:1972, genre_ids:[2,4], synopsis:'El patriarca envejecido de una dinastía del crimen organizado transfiere el control de su imperio clandestino a su hijo a regañadientes.', director:'Francis Ford Coppola', cast:'Marlon Brando, Al Pacino, James Caan', duration:'175 min', age_rating:'R', image:'https://images.unsplash.com/photo-1589315486255-80f49c06180a?q=80&w=300&auto=format&fit=crop' },
-        { type:'movie', title:'Avengers: Endgame', release_year:2019, genre_ids:[3,5], synopsis:'Tras los devastadores eventos de Infinity War, los Vengadores se reúnen para revertir las acciones de Thanos.', director:'Anthony y Joe Russo', cast:'Robert Downey Jr., Chris Evans, Scarlett Johansson', duration:'181 min', age_rating:'PG-13', image:'https://images.unsplash.com/photo-1608346128025-1896b97a6fa7?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Breaking Bad', release_year:2008, genre_ids:[2,4], synopsis:'Un profesor de química con cáncer se une a un ex alumno para fabricar y vender metanfetamina con el fin de asegurar el futuro de su familia.', director:'Vince Gilligan', cast:'Bryan Cranston, Aaron Paul, Anna Gunn', duration:'45-47 min/ep', age_rating:'TV-MA', image:'https://images.unsplash.com/photo-1546960814-7f287413a1fa?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Stranger Things', release_year:2016, genre_ids:[1,6,5], synopsis:'Cuando un niño desaparece, sus amigos, su familia y la policía descubren un misterio con experimentos secretos, fuerzas sobrenaturales y una niña.', director:'Hermanos Duffer', cast:'Millie Bobby Brown, Finn Wolfhard, Winona Ryder', duration:'42-77 min/ep', age_rating:'TV-14', image:'https://images.unsplash.com/photo-1618683525164-84c47b59616e?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Game of Thrones', release_year:2011, genre_ids:[5,2,3], synopsis:'Nueve familias nobles luchan por el control de las tierras míticas de Westeros mientras una antigua amenaza regresa del norte.', director:'David Benioff, D.B. Weiss', cast:'Emilia Clarke, Peter Dinklage, Kit Harington', duration:'50-80 min/ep', age_rating:'TV-MA', image:'https://images.unsplash.com/photo-1596781427506-4b68e7ec8930?q=80&w=300&auto=format&fit=crop' },
-        { type:'series', title:'Dark', release_year:2017, genre_ids:[1,4,2], synopsis:'Un misterio de niños desaparecidos expone una doble vida de adultos y los bucles temporales de cuatro familias interconectadas en una ciudad alemana.', director:'Baran bo Odar', cast:'Louis Hofmann, Oliver Masucci, Karoline Eichhorn', duration:'45-60 min/ep', age_rating:'TV-MA', image:'https://images.unsplash.com/photo-1519097729895-c8e874052309?q=80&w=300&auto=format&fit=crop' },
-    ];
+    const mediaData = [];
     mediaData.forEach((m) => {
         const ts = now();
-        insMedia.run(randomUUID(), m.type, m.title, m.release_year, JSON.stringify(m.genre_ids), m.synopsis, m.director, m.cast, m.duration, m.age_rating, m.image, ts, ts);
+        insMedia.run(randomUUID(), m.type, m.title, m.release_year, JSON.stringify(m.genre_ids), m.synopsis, m.director, m.cast, m.duration, m.age_rating, m.image, m.backdrop || m.image, ts, ts);
     });
 
     const insReview = db.prepare('INSERT INTO reviews (id, user_id, media_id, rating, comment, created_at) VALUES (?, ?, ?, ?, ?, ?)');
@@ -254,12 +243,12 @@ function seedIfEmpty() {
 
     const reviewsData = [
         { user: adminId, media: 'La Quinta Ola', rating: 8, comment: 'Excelente adaptación del libro. La acción es increíble.' },
-        { user: demoId,  media: 'La Quinta Ola', rating: 7, comment: 'Buena película, aunque podría tener más profundidad.' },
+        { user: demoId, media: 'La Quinta Ola', rating: 7, comment: 'Buena película, aunque podría tener más profundidad.' },
         { user: adminId, media: 'Interstellar', rating: 10, comment: 'Obra maestra del cine moderno. Visualmente espectacular.' },
-        { user: demoId,  media: 'Interstellar', rating: 9, comment: 'Una de las mejores del siglo, sin duda.' },
+        { user: demoId, media: 'Interstellar', rating: 9, comment: 'Una de las mejores del siglo, sin duda.' },
         { user: adminId, media: 'Inception', rating: 9, comment: 'Nolan en su máximo esplendor. Imprescindible.' },
         { user: adminId, media: 'Breaking Bad', rating: 10, comment: 'La mejor serie de televisión jamás hecha. Punto.' },
-        { user: demoId,  media: 'Breaking Bad', rating: 10, comment: 'Bryan Cranston merecía todos los Emmy.' },
+        { user: demoId, media: 'Breaking Bad', rating: 10, comment: 'Bryan Cranston merecía todos los Emmy.' },
         { user: adminId, media: 'Stranger Things', rating: 9, comment: 'Perfecta mezcla de terror y nostalgia de los 80.' },
         { user: adminId, media: 'Game of Thrones', rating: 8, comment: 'Las primeras 6 temporadas son perfectas.' },
     ];
@@ -268,7 +257,26 @@ function seedIfEmpty() {
     });
 }
 
+function syncExistingMediaImages() {
+    try {
+        const cols = db.prepare("PRAGMA table_info(media)").all().map(c => c.name);
+        if (!cols.includes('backdrop')) {
+            db.exec("ALTER TABLE media ADD COLUMN backdrop TEXT NOT NULL DEFAULT ''");
+        }
+    } catch (e) {
+        console.error('Error alter table media:', e);
+    }
+
+    const updates = [];
+
+    const stmt = db.prepare("UPDATE media SET image = ?, backdrop = ? WHERE title = ?");
+    for (const u of updates) {
+        stmt.run(u.image, u.backdrop, u.title);
+    }
+}
+
 seedIfEmpty();
+syncExistingMediaImages();
 
 // =====================================================
 // API REST
@@ -464,13 +472,15 @@ routes.push({
         if (!body.release_year) return send(res, 400, { error: 'El año de estreno es obligatorio.' });
         const id = randomUUID();
         const ts = now();
+        const img = body.image || '';
+        const bg = body.backdrop || img;
         db.prepare(`
-            INSERT INTO media (id, type, title, release_year, genre_ids, synopsis, director, cast, duration, age_rating, image, average_rating, review_count, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)
+            INSERT INTO media (id, type, title, release_year, genre_ids, synopsis, director, cast, duration, age_rating, image, backdrop, average_rating, review_count, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)
         `).run(
             id, body.type || 'movie', String(body.title), parseInt(body.release_year, 10) || new Date().getFullYear(),
             JSON.stringify(body.genre_ids || []), body.synopsis || '', body.director || '', body.cast || '',
-            body.duration || '', body.age_rating || 'PG', body.image || '', ts, ts
+            body.duration || '', body.age_rating || 'PG', img, bg, ts, ts
         );
         const row = db.prepare('SELECT * FROM media WHERE id = ?').get(id);
         return ok(res, { data: mapMedia(row) });
@@ -484,7 +494,7 @@ routes.push({
         const existing = db.prepare('SELECT * FROM media WHERE id = ?').get(m[1]);
         if (!existing) return send(res, 404, { error: 'Media no encontrada.' });
 
-        const fields = ['type', 'title', 'release_year', 'synopsis', 'director', 'cast', 'duration', 'age_rating', 'image'];
+        const fields = ['type', 'title', 'release_year', 'synopsis', 'director', 'cast', 'duration', 'age_rating', 'image', 'backdrop'];
         const sets = [];
         const args = [];
         for (const f of fields) {
@@ -492,6 +502,11 @@ routes.push({
                 sets.push(`${f} = ?`);
                 args.push(f === 'release_year' ? (parseInt(body[f], 10) || existing.release_year) : String(body[f]));
             }
+        }
+        // Si cambió la imagen y no se especificó backdrop, actualizar backdrop también
+        if (body.image !== undefined && body.backdrop === undefined) {
+            sets.push('backdrop = ?');
+            args.push(String(body.image));
         }
         if (body.genre_ids !== undefined) {
             sets.push('genre_ids = ?');
