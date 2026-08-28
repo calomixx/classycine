@@ -7,8 +7,15 @@
 
 import { router } from '../Router.js';
 
+import { mediaController } from '../controllers/MediaController.js';
+
 export class LandingView {
-    render(container) {
+    async render(container) {
+        const { movies: sysMovies } = await mediaController.getTopRated();
+        const sysCol1 = sysMovies.slice(0, 4);
+        const sysCol2 = sysMovies.slice(4, 8);
+        const sysCol3 = sysMovies.slice(8, 12);
+
         container.innerHTML = `<div class="cc-root bg-[#05070A] text-white antialiased overflow-x-hidden selection:bg-[#FF007F] selection:text-white" data-kid="2" data-name="CineClassify page root container">
     <!-- ============ NAVBAR ============ -->
     <header class="sticky top-0 z-50 border-b border-white/10 bg-[#05070A]/70 backdrop-blur-xl" data-kid="2-1" data-name="sticky navigation bar">
@@ -111,144 +118,57 @@ export class LandingView {
                     <div class="cc-wall-mask absolute -inset-x-8 inset-y-0 flex justify-center gap-3 overflow-hidden [transform:rotateY(-9deg)_rotateZ(-6deg)_scale(1.05)] [transform-style:preserve-3d]" data-kid="2-2-6-2-1-1" data-name="poster column wrapper container">
                         <!-- column 1 — up -->
                         <div class="w-[140px] shrink-0 lg:w-[158px]" data-kid="2-2-6-2-1-1-1" data-name="first poster column">
-                            <div class="cc-track cc-up-a" data-kid="2-2-6-2-1-1-1-1" data-name="column animation track">
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-1" data-name="poster card 1 with hover effect">
-                                    <img alt="Póster de Dune: Parte Dos" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-1-1" data-name="poster image" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-1-2" data-name="poster hover ring">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-2">
-                                    <img alt="Póster de Deadpool & Wolverine" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/38691326/pexels-photo-38691326.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-2-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-3">
-                                    <img alt="Póster de Furiosa" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-3-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30610666/pexels-photo-30610666.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-3-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-4">
-                                    <img alt="Póster de Gladiator II" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-4-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/29189099/pexels-photo-29189099.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-4-2">
-                                    </span>
-                                </div>
-                                <!-- loop clone -->
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-5">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-5-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-5-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-6">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-6-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/38691326/pexels-photo-38691326.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-6-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-7">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-7-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30610666/pexels-photo-30610666.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-7-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-1-1-8">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-1-1-8-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/29189099/pexels-photo-29189099.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-1-1-8-2">
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- column 2 — down -->
+                            
+<div class="cc-track cc-up-a" data-kid="2-2-6-2-1-1-1-1" data-name="column animation track">
+    ${sysCol1.map(m => `
+    <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10">
+        <img alt="${m.title}" class="aspect-[2/3] w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset"></span>
+    </div>`).join('')}
+    <!-- loop clone -->
+    ${sysCol1.map(m => `
+    <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10">
+        <img alt="${m.title}" class="aspect-[2/3] w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset"></span>
+    </div>`).join('')}
+</div>
+</div>
+<!-- column 2 — down -->
                         <div class="w-[140px] shrink-0 lg:w-[158px]" data-kid="2-2-6-2-1-1-2" data-name="second poster column">
-                            <div class="cc-track cc-down-b" data-kid="2-2-6-2-1-1-2-1" data-name="column animation track">
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-1" data-name="poster card 1 with hover effect">
-                                    <img alt="Póster de Wicked" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-1-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/19830143/pexels-photo-19830143.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-1-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-2" data-name="poster card 2 with hover effect">
-                                    <img alt="Póster de The Last of Us T2" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/14274429/pexels-photo-14274429.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-2-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-3" data-name="poster card 3 with hover effect">
-                                    <img alt="Póster de Sinners" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-3-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8108327/pexels-photo-8108327.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-3-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-4" data-name="poster card 4 with hover effect">
-                                    <img alt="Póster de Arcane T2" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-4-1" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1705510144116-cc4d88838b14?auto=format&w=400&q=80&fit=crop"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-4-2">
-                                    </span>
-                                </div>
-                                <!-- loop clone -->
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-5">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-5-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/19830143/pexels-photo-19830143.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-5-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-6">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-6-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/14274429/pexels-photo-14274429.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-6-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-7">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-7-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8108327/pexels-photo-8108327.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-7-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-2-1-8">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-2-1-8-1" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1705510144116-cc4d88838b14?auto=format&w=400&q=80&fit=crop"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-2-1-8-2">
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- column 3 — up (lg only) -->
+                            
+<div class="cc-track cc-down-b" data-kid="2-2-6-2-1-1-2-1" data-name="column animation track">
+    ${sysCol2.map(m => `
+    <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10">
+        <img alt="${m.title}" class="aspect-[2/3] w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset"></span>
+    </div>`).join('')}
+    <!-- loop clone -->
+    ${sysCol2.map(m => `
+    <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10">
+        <img alt="${m.title}" class="aspect-[2/3] w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset"></span>
+    </div>`).join('')}
+</div>
+</div>
+<!-- column 3 — up (lg only) -->
                         <div class="cc-show-lg w-[140px] shrink-0 lg:w-[158px]" data-kid="2-2-6-2-1-1-3" data-name="third poster column">
-                            <div class="cc-track cc-up-c" data-kid="2-2-6-2-1-1-3-1" data-name="column animation track">
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-1" data-name="poster card 1 with hover effect">
-                                    <img alt="Póster de Nosferatu" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-1-1" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1637272491022-e96d2a20342e?auto=format&w=400&q=80&fit=crop"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-1-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-2" data-name="poster card 2 with hover effect">
-                                    <img alt="Póster de Furiosa" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30610666/pexels-photo-30610666.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-2-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-3" data-name="poster card 3 with hover effect">
-                                    <img alt="Póster de Dune: Parte Dos" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-3-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-3-2">
-                                    </span>
-                                </div>
-                                <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-4" data-name="poster card 4 with hover effect">
-                                    <img alt="Póster de The Last of Us T2" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-4-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/14274429/pexels-photo-14274429.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-4-2">
-                                    </span>
-                                </div>
-                                <!-- loop clone -->
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-5">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-5-1" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1637272491022-e96d2a20342e?auto=format&w=400&q=80&fit=crop"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-5-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-6">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-6-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30610666/pexels-photo-30610666.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-6-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-7">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-7-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-7-2">
-                                    </span>
-                                </div>
-                                <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-2-1-1-3-1-8">
-                                    <img alt="" class="aspect-[2/3] w-full object-cover" data-kid="2-2-6-2-1-1-3-1-8-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/14274429/pexels-photo-14274429.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                                    <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset" data-kid="2-2-6-2-1-1-3-1-8-2">
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- edge fades -->
+                            
+<div class="cc-track cc-up-c" data-kid="2-2-6-2-1-1-3-1" data-name="column animation track">
+    ${sysCol3.map(m => `
+    <div class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10">
+        <img alt="${m.title}" class="aspect-[2/3] w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset"></span>
+    </div>`).join('')}
+    <!-- loop clone -->
+    ${sysCol3.map(m => `
+    <div aria-hidden="true" class="cc-p relative mb-3.5 overflow-hidden rounded-xl border border-white/10">
+        <img alt="${m.title}" class="aspect-[2/3] w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        <span class="cc-ring pointer-events-none absolute inset-0 rounded-xl ring-2 ring-[#00E5FF] ring-inset"></span>
+    </div>`).join('')}
+</div>
+</div>
+</div>
+<!-- edge fades -->
                     <div class="pointer-events-none absolute inset-y-0 -left-12 w-56 bg-gradient-to-r from-[#05070A] via-[#05070A]/80 to-transparent" data-kid="2-2-6-2-1-2" data-name="left gradient fade">
                     </div>
                     <div class="pointer-events-none absolute -inset-x-8 inset-y-0 bg-[radial-gradient(80%_70%_at_62%_48%,transparent_50%,rgba(5,7,10,.5)_100%)]" data-kid="2-2-6-2-1-7" data-name="wall vignette overlay">
@@ -264,33 +184,31 @@ export class LandingView {
                         89.000 títulos en catálogo
                     </div>
                     <!-- floating "calificando ahora" card -->
-                    <div class="absolute -left-10 bottom-6 z-30 w-[228px] rounded-2xl border border-white/12 bg-[#0A0E16]/90 p-4 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(0,0,0,.95)]" data-kid="2-2-6-2-1-6" data-name="current rating card">
-                        <p class="mono text-[10px] uppercase tracking-[0.22em] text-[#FF007F]" data-kid="2-2-6-2-1-6-1" data-name="card status label">
-                            Calificando ahora
-                        </p>
-                        <div class="mt-3 flex items-center gap-3" data-kid="2-2-6-2-1-6-2" data-name="card content layout">
-                            <img alt="Póster de Dune: Parte Dos" class="h-[74px] w-[50px] shrink-0 rounded-lg border border-white/10 object-cover" data-kid="2-2-6-2-1-6-2-1" data-name="movie poster thumbnail" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=200&q=80"/>
-                            <div class="min-w-0" data-kid="2-2-6-2-1-6-2-2" data-name="movie info text">
-                                <p class="truncate text-sm font-bold" data-kid="2-2-6-2-1-6-2-2-1" data-name="movie title text">
-                                    Dune: Parte Dos
-                                </p>
-                                <div class="mt-1.5 flex items-center gap-1 text-[#00E5FF]" data-kid="2-2-6-2-1-6-2-2-2" data-name="rating stars container">
-                                    <i class="ti ti-star-filled text-xs" data-kid="2-2-6-2-1-6-2-2-2-1" data-name="star 1 icon">
-                                    </i>
-                                    <i class="ti ti-star-filled text-xs" data-kid="2-2-6-2-1-6-2-2-2-2" data-name="star 2 icon">
-                                    </i>
-                                    <i class="ti ti-star-filled text-xs" data-kid="2-2-6-2-1-6-2-2-2-3" data-name="star 3 icon">
-                                    </i>
-                                    <i class="ti ti-star-filled text-xs" data-kid="2-2-6-2-1-6-2-2-2-4" data-name="star 4 icon">
-                                    </i>
-                                    <i class="ti ti-star-half-filled text-xs" data-kid="2-2-6-2-1-6-2-2-2-5" data-name="half-star icon">
-                                    </i>
-                                    <span class="mono ml-1 text-[11px] text-[#A0B0C0]" data-kid="2-2-6-2-1-6-2-2-2-6" data-name="rating text">
-                                        4.6 / 5
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
+                    
+<div class="absolute -left-10 bottom-6 z-30 w-[228px] rounded-2xl border border-white/12 bg-[#0A0E16]/90 p-4 backdrop-blur-xl shadow-[0_30px_80px_-30px_rgba(0,0,0,.95)]" data-kid="2-2-6-2-1-6" data-name="current rating card">
+    <p class="mono text-[10px] uppercase tracking-[0.22em] text-[#FF007F]" data-kid="2-2-6-2-1-6-1" data-name="card status label">
+        Calificando ahora
+    </p>
+    <div class="mt-3 flex items-center gap-3" data-kid="2-2-6-2-1-6-2" data-name="card content layout">
+        <img alt="${sysMovies[0]?.title}" class="h-[74px] w-[50px] shrink-0 rounded-lg border border-white/10 object-cover" data-kid="2-2-6-2-1-6-2-1" data-name="movie poster thumbnail" decoding="async" loading="lazy" src="${sysMovies[0]?.image || ''}"/>
+        <div class="min-w-0" data-kid="2-2-6-2-1-6-2-2" data-name="movie info text">
+            <p class="truncate text-sm font-bold" data-kid="2-2-6-2-1-6-2-2-1" data-name="movie title text">
+                ${sysMovies[0]?.title}
+            </p>
+            <div class="mt-1.5 flex items-center gap-1 text-[#00E5FF]" data-kid="2-2-6-2-1-6-2-2-2" data-name="rating stars container">
+                <i class="ti ti-star-filled text-xs"></i>
+                <i class="ti ti-star-filled text-xs"></i>
+                <i class="ti ti-star-filled text-xs"></i>
+                <i class="ti ti-star-filled text-xs"></i>
+                <i class="ti ti-star-half-filled text-xs"></i>
+                <span class="mono ml-1 text-[11px] text-[#A0B0C0]" data-kid="2-2-6-2-1-6-2-2-2-6" data-name="rating text">
+                    4.6 / 5
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
                     </div>
                 </div>
             </div>
@@ -300,45 +218,25 @@ export class LandingView {
                 </div>
                 <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#05070A] to-transparent" data-kid="2-2-6-3-2" data-name="rail right gradient fade">
                 </div>
-                <div class="cc-rail-track" data-kid="2-2-6-3-3" data-name="rail animation track">
-                    <div class="flex shrink-0 gap-3 pr-3 pl-6" data-kid="2-2-6-3-3-1" data-name="rail initial set">
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-1-1" data-name="mobile poster card 1 with hover effect">
-                            <img alt="Póster de Dune: Parte Dos" class="h-full w-full object-cover" data-kid="2-2-6-3-3-1-1-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-1-2" data-name="mobile poster card 2 with hover effect">
-                            <img alt="Póster de Deadpool & Wolverine" class="h-full w-full object-cover" data-kid="2-2-6-3-3-1-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/38691326/pexels-photo-38691326.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-1-3" data-name="mobile poster card 3 with hover effect">
-                            <img alt="Póster de Furiosa" class="h-full w-full object-cover" data-kid="2-2-6-3-3-1-3-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30610666/pexels-photo-30610666.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-1-4" data-name="mobile poster card 4 with hover effect">
-                            <img alt="Póster de Wicked" class="h-full w-full object-cover" data-kid="2-2-6-3-3-1-4-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/19830143/pexels-photo-19830143.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-1-5" data-name="mobile poster card 5 with hover effect">
-                            <img alt="Póster de Sinners" class="h-full w-full object-cover" data-kid="2-2-6-3-3-1-5-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8108327/pexels-photo-8108327.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                    </div>
-                    <div aria-hidden="true" class="flex shrink-0 gap-3 pr-3" data-kid="2-2-6-3-3-2" data-name="rail loop clone set">
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-2-1">
-                            <img alt="" class="h-full w-full object-cover" data-kid="2-2-6-3-3-2-1-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-2-2">
-                            <img alt="" class="h-full w-full object-cover" data-kid="2-2-6-3-3-2-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/38691326/pexels-photo-38691326.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-2-3">
-                            <img alt="" class="h-full w-full object-cover" data-kid="2-2-6-3-3-2-3-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30610666/pexels-photo-30610666.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-2-4">
-                            <img alt="" class="h-full w-full object-cover" data-kid="2-2-6-3-3-2-4-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/19830143/pexels-photo-19830143.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10" data-kid="2-2-6-3-3-2-5">
-                            <img alt="" class="h-full w-full object-cover" data-kid="2-2-6-3-3-2-5-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8108327/pexels-photo-8108327.jpeg?auto=compress&cs=tinysrgb&w=400&q=80"/>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                
+<div class="cc-rail-track" data-kid="2-2-6-3-3" data-name="rail animation track">
+    <div class="flex shrink-0 gap-3 pr-3 pl-6" data-kid="2-2-6-3-3-1" data-name="rail initial set">
+        ${sysCol1.map(m => `
+        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10">
+            <img alt="${m.title}" class="h-full w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        </div>`).join('')}
+    </div>
+    <div aria-hidden="true" class="flex shrink-0 gap-3 pr-3" data-kid="2-2-6-3-3-2" data-name="rail loop clone set">
+        ${sysCol1.map(m => `
+        <div class="cc-p relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-xl border border-white/10">
+            <img alt="${m.title}" class="h-full w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+        </div>`).join('')}
+    </div>
+</div>
+</div>
+</div>
+</div>
+</section>
     <!-- ============ MARQUEE TAPE ============ -->
     <div class="cc-marquee-wrap relative overflow-hidden border-y border-[#FF007F]/30 bg-[#FF007F]/10 py-3" data-kid="2-3" data-name="marquee tape container">
         <div class="cc-marquee-track" data-kid="2-3-1" data-name="marquee track">
@@ -433,395 +331,60 @@ export class LandingView {
                 </div>
             </div>
             <!-- staggered asymmetric poster grid -->
-            <div class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5" data-kid="2-4-2-2" data-name="poster grid container">
-                <!-- 1 -->
-                <article class="cc-poster reveal parallax-a group relative col-span-1 overflow-hidden rounded-2xl border border-white/10 lg:col-span-2 lg:row-span-2" data-kid="2-4-2-2-1" data-name="large feature poster card">
-                    <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset" data-kid="2-4-2-2-1-1" data-name="poster ring overlay">
-                    </div>
-                    <div class="relative aspect-[2/3] w-full h-full lg:aspect-auto lg:h-full lg:min-h-[520px] overflow-hidden" data-kid="2-4-2-2-1-2" data-name="poster image wrapper">
-                        <img alt="Póster de Deadpool & Wolverine — Pedro H. Novais on Pexels" class="cc-poster-img h-full w-full object-cover" data-kid="2-4-2-2-1-2-1" data-name="poster image" decoding="async" loading="lazy" src="https://images.pexels.com/photos/38691326/pexels-photo-38691326.jpeg?auto=compress&cs=tinysrgb&w=900&q=80"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-[#05070A]/25 to-transparent" data-kid="2-4-2-2-1-2-2" data-name="poster bottom gradient">
-                        </div>
-                        <div class="absolute left-4 top-4 flex flex-wrap gap-2" data-kid="2-4-2-2-1-2-3" data-name="poster badges container">
-                            <span class="mono rounded-full bg-[#00E5FF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#05070A]" data-kid="2-4-2-2-1-2-3-1" data-name="trending badge">
-                                Top 1 semana
-                            </span>
-                            <span class="mono rounded-full border border-white/25 bg-black/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur" data-kid="2-4-2-2-1-2-3-2" data-name="genre badge">
-                                Acción
-                            </span>
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 z-10 p-5" data-kid="2-4-2-2-1-2-4" data-name="poster info container">
-                            <h3 class="text-xl font-bold leading-tight sm:text-2xl" data-kid="2-4-2-2-1-2-4-1" data-name="poster movie title">
-                                Deadpool & Wolverine
-                            </h3>
-                            <div class="mono mt-2 flex items-center gap-3 text-[11px] uppercase tracking-wider text-[#A0B0C0]" data-kid="2-4-2-2-1-2-4-2" data-name="poster metadata row">
-                                <span data-kid="2-4-2-2-1-2-4-2-1" data-name="release year text">
-                                    2024
-                                </span>
-                                <span class="h-1 w-1 rounded-full bg-[#FF007F]" data-kid="2-4-2-2-1-2-4-2-2" data-name="metadata dot separator">
-                                </span>
-                                <span data-kid="2-4-2-2-1-2-4-2-3" data-name="genre list text">
-                                    Comedia · Acción
-                                </span>
-                                <span class="ml-auto inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 text-[#f1fa8c]" data-kid="2-4-2-2-1-2-4-2-4" data-name="rating badge">
-                                    <i class="ti ti-star-filled text-[10px]" data-kid="2-4-2-2-1-2-4-2-4-1" data-name="star icon">
-                                    </i>
-                                    4.7
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none" data-kid="2-4-2-2-1-2-5" data-name="poster hover veil">
-                            <div class="flex items-center gap-1.5 text-white text-lg" data-kid="2-4-2-2-1-2-5-1" data-name="hover rating stars container">
-                                <i class="ti ti-star cursor-pointer hover:scale-125" data-kid="2-4-2-2-1-2-5-1-1" data-name="rating star 1">
-                                </i>
-                                <i class="ti ti-star cursor-pointer hover:scale-125" data-kid="2-4-2-2-1-2-5-1-2" data-name="rating star 2">
-                                </i>
-                                <i class="ti ti-star cursor-pointer hover:scale-125" data-kid="2-4-2-2-1-2-5-1-3" data-name="rating star 3">
-                                </i>
-                                <i class="ti ti-star cursor-pointer hover:scale-125" data-kid="2-4-2-2-1-2-5-1-4" data-name="rating star 4">
-                                </i>
-                                <i class="ti ti-star cursor-pointer hover:scale-125" data-kid="2-4-2-2-1-2-5-1-5" data-name="rating star 5">
-                                </i>
-                            </div>
-                            <p class="mono mt-3 text-[11px] font-bold uppercase tracking-[0.16em]" data-kid="2-4-2-2-1-2-5-2" data-name="hover helper text">
-                                Necesitas una cuenta → Regístrate
-                            </p>
-                            <button class="mono mt-5 w-full max-w-[240px] rounded-md bg-gradient-to-r from-[#FF007F] to-[#B000FF] px-4 py-2.5 text-[12px] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF007F]/20 hover:scale-105 transition-transform" data-kid="2-4-2-2-1-2-5-3" data-name="hover cta button">
-                                Calificar ahora
-                            </button>
-                        </div>
-                    </div>
-                </article>
-                <!-- 2 -->
-                <article class="cc-poster reveal parallax-b group relative overflow-hidden rounded-2xl border border-white/10" data-kid="2-4-2-2-2" data-name="small poster card">
-                    <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset" data-kid="2-4-2-2-2-1" data-name="poster ring overlay">
-                    </div>
-                    <div class="relative aspect-[2/3] w-full h-full overflow-hidden" data-kid="2-4-2-2-2-2" data-name="poster image wrapper">
-                        <img alt="Póster de Dune: Parte Dos — Mikhail Nilov on Pexels" class="cc-poster-img h-full w-full object-cover" data-kid="2-4-2-2-2-2-1" data-name="poster image" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7661481/pexels-photo-7661481.jpeg?auto=compress&cs=tinysrgb&w=500&q=80"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-transparent to-transparent" data-kid="2-4-2-2-2-2-2" data-name="poster gradient overlay">
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 z-10 p-4" data-kid="2-4-2-2-2-2-3" data-name="poster info container">
-                            <h3 class="text-base font-bold leading-tight" data-kid="2-4-2-2-2-2-3-1" data-name="poster title">
-                                Dune: Parte Dos
-                            </h3>
-                            <div class="mono mt-1.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#A0B0C0]" data-kid="2-4-2-2-2-2-3-2" data-name="poster metadata row">
-                                <span data-kid="2-4-2-2-2-2-3-2-1" data-name="year">
-                                    2024
-                                </span>
-                                <span data-kid="2-4-2-2-2-2-3-2-2" data-name="separator">
-                                    ·
-                                </span>
-                                <span data-kid="2-4-2-2-2-2-3-2-3" data-name="genre">
-                                    Sci-Fi
-                                </span>
-                                <span class="ml-auto text-[#f1fa8c]" data-kid="2-4-2-2-2-2-3-2-4" data-name="rating">
-                                    ★ 4.8
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none" data-kid="2-4-2-2-2-2-4" data-name="poster hover veil">
-                            <div class="flex gap-1 text-base" data-kid="2-4-2-2-2-2-4-1" data-name="hover stars">
-                                <i class="ti ti-star" data-kid="2-4-2-2-2-2-4-1-1" data-name="star">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-2-2-4-1-2" data-name="star">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-2-2-4-1-3" data-name="star">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-2-2-4-1-4" data-name="star">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-2-2-4-1-5" data-name="star">
-                                </i>
-                            </div>
-                            <p class="mono mt-2 text-[10px] font-bold uppercase leading-tight tracking-wider" data-kid="2-4-2-2-2-2-4-2" data-name="hover text">
-                                Necesitas una cuenta → Regístrate
-                            </p>
-                            <button class="mono mt-4 w-full max-w-[200px] rounded-md bg-gradient-to-r from-[#FF007F] to-[#B000FF] py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF007F]/20 hover:scale-105 transition-transform" data-kid="2-4-2-2-2-2-4-3" data-name="hover cta">
-                                Calificar ahora
-                            </button>
-                        </div>
-                    </div>
-                </article>
-                <!-- 3 -->
-                <article class="cc-poster reveal parallax-a group relative overflow-hidden rounded-2xl border border-white/10 lg:mt-8" data-kid="2-4-2-2-3" data-name="small poster card 3">
-                    <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset" data-kid="2-4-2-2-3-1">
-                    </div>
-                    <div class="relative aspect-[2/3] w-full h-full overflow-hidden" data-kid="2-4-2-2-3-2">
-                        <img alt="Póster de Furiosa — abolfazl salehi on Pexels" class="cc-poster-img h-full w-full object-cover" data-kid="2-4-2-2-3-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30610666/pexels-photo-30610666.jpeg?auto=compress&cs=tinysrgb&w=500&q=80"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-transparent to-transparent" data-kid="2-4-2-2-3-2-2">
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 z-10 p-4" data-kid="2-4-2-2-3-2-3">
-                            <h3 class="text-base font-bold leading-tight" data-kid="2-4-2-2-3-2-3-1">
-                                Furiosa
-                            </h3>
-                            <div class="mono mt-1.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#A0B0C0]" data-kid="2-4-2-2-3-2-3-2">
-                                <span data-kid="2-4-2-2-3-2-3-2-1">
-                                    2024
-                                </span>
-                                <span data-kid="2-4-2-2-3-2-3-2-2">
-                                    ·
-                                </span>
-                                <span data-kid="2-4-2-2-3-2-3-2-3">
-                                    Acción
-                                </span>
-                                <span class="ml-auto text-[#f1fa8c]" data-kid="2-4-2-2-3-2-3-2-4">
-                                    ★ 4.2
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none" data-kid="2-4-2-2-3-2-4">
-                            <div class="flex gap-1 text-base" data-kid="2-4-2-2-3-2-4-1">
-                                <i class="ti ti-star" data-kid="2-4-2-2-3-2-4-1-1">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-3-2-4-1-2">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-3-2-4-1-3">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-3-2-4-1-4">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-3-2-4-1-5">
-                                </i>
-                            </div>
-                            <p class="mono mt-2 text-[10px] font-bold uppercase leading-tight tracking-wider" data-kid="2-4-2-2-3-2-4-2">
-                                Necesitas una cuenta → Regístrate
-                            </p>
-                            <button class="mono mt-4 w-full max-w-[200px] rounded-md bg-gradient-to-r from-[#FF007F] to-[#B000FF] py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF007F]/20 hover:scale-105 transition-transform" data-kid="2-4-2-2-3-2-4-3">
-                                Calificar ahora
-                            </button>
-                        </div>
-                    </div>
-                </article>
-                <!-- 4 -->
-                <article class="cc-poster reveal parallax-b group relative overflow-hidden rounded-2xl border border-white/10" data-kid="2-4-2-2-4" data-name="small poster card 4">
-                    <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset" data-kid="2-4-2-2-4-1">
-                    </div>
-                    <div class="relative aspect-[2/3] w-full h-full overflow-hidden" data-kid="2-4-2-2-4-2">
-                        <img alt="Póster de Gladiator II — jordan besson on Pexels" class="cc-poster-img h-full w-full object-cover" data-kid="2-4-2-2-4-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/29189099/pexels-photo-29189099.jpeg?auto=compress&cs=tinysrgb&w=500&q=80"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-transparent to-transparent" data-kid="2-4-2-2-4-2-2">
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 z-10 p-4" data-kid="2-4-2-2-4-2-3">
-                            <h3 class="text-base font-bold leading-tight" data-kid="2-4-2-2-4-2-3-1">
-                                Gladiator II
-                            </h3>
-                            <div class="mono mt-1.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#A0B0C0]" data-kid="2-4-2-2-4-2-3-2">
-                                <span data-kid="2-4-2-2-4-2-3-2-1">
-                                    2024
-                                </span>
-                                <span data-kid="2-4-2-2-4-2-3-2-2">
-                                    ·
-                                </span>
-                                <span data-kid="2-4-2-2-4-2-3-2-3">
-                                    Épica
-                                </span>
-                                <span class="ml-auto text-[#f1fa8c]" data-kid="2-4-2-2-4-2-3-2-4">
-                                    ★ 4.1
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none" data-kid="2-4-2-2-4-2-4">
-                            <div class="flex gap-1 text-base" data-kid="2-4-2-2-4-2-4-1">
-                                <i class="ti ti-star" data-kid="2-4-2-2-4-2-4-1-1">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-4-2-4-1-2">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-4-2-4-1-3">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-4-2-4-1-4">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-4-2-4-1-5">
-                                </i>
-                            </div>
-                            <p class="mono mt-2 text-[10px] font-bold uppercase leading-tight tracking-wider" data-kid="2-4-2-2-4-2-4-2">
-                                Necesitas una cuenta → Regístrate
-                            </p>
-                            <button class="mono mt-4 w-full max-w-[200px] rounded-md bg-gradient-to-r from-[#FF007F] to-[#B000FF] py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF007F]/20 hover:scale-105 transition-transform" data-kid="2-4-2-2-4-2-4-3">
-                                Calificar ahora
-                            </button>
-                        </div>
-                    </div>
-                </article>
-                <!-- 5 -->
-                <article class="cc-poster reveal parallax-a group relative overflow-hidden rounded-2xl border border-white/10 lg:mt-8" data-kid="2-4-2-2-5" data-name="small poster card 5">
-                    <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset" data-kid="2-4-2-2-5-1">
-                    </div>
-                    <div class="relative aspect-[2/3] w-full h-full overflow-hidden" data-kid="2-4-2-2-5-2">
-                        <img alt="Póster de Wicked — Daniil Kondrashin on Pexels" class="cc-poster-img h-full w-full object-cover" data-kid="2-4-2-2-5-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/19830143/pexels-photo-19830143.jpeg?auto=compress&cs=tinysrgb&w=500&q=80"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-transparent to-transparent" data-kid="2-4-2-2-5-2-2">
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 z-10 p-4" data-kid="2-4-2-2-5-2-3">
-                            <h3 class="text-base font-bold leading-tight" data-kid="2-4-2-2-5-2-3-1">
-                                Wicked
-                            </h3>
-                            <div class="mono mt-1.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#A0B0C0]" data-kid="2-4-2-2-5-2-3-2">
-                                <span data-kid="2-4-2-2-5-2-3-2-1">
-                                    2024
-                                </span>
-                                <span data-kid="2-4-2-2-5-2-3-2-2">
-                                    ·
-                                </span>
-                                <span data-kid="2-4-2-2-5-2-3-2-3">
-                                    Musical
-                                </span>
-                                <span class="ml-auto text-[#f1fa8c]" data-kid="2-4-2-2-5-2-3-2-4">
-                                    ★ 4.5
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none" data-kid="2-4-2-2-5-2-4">
-                            <div class="flex gap-1 text-base" data-kid="2-4-2-2-5-2-4-1">
-                                <i class="ti ti-star" data-kid="2-4-2-2-5-2-4-1-1">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-5-2-4-1-2">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-5-2-4-1-3">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-5-2-4-1-4">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-5-2-4-1-5">
-                                </i>
-                            </div>
-                            <p class="mono mt-2 text-[10px] font-bold uppercase leading-tight tracking-wider" data-kid="2-4-2-2-5-2-4-2">
-                                Necesitas una cuenta → Regístrate
-                            </p>
-                            <button class="mono mt-4 w-full max-w-[200px] rounded-md bg-gradient-to-r from-[#FF007F] to-[#B000FF] py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF007F]/20 hover:scale-105 transition-transform" data-kid="2-4-2-2-5-2-4-3">
-                                Calificar ahora
-                            </button>
-                        </div>
-                    </div>
-                </article>
-                <!-- 6 -->
-                <article class="cc-poster reveal parallax-b group relative overflow-hidden rounded-2xl border border-white/10" data-kid="2-4-2-2-6" data-name="small poster card 6">
-                    <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset" data-kid="2-4-2-2-6-1">
-                    </div>
-                    <div class="relative aspect-[2/3] w-full h-full overflow-hidden" data-kid="2-4-2-2-6-2">
-                        <img alt="Póster de Nosferatu — Maksim Istomin on Unsplash" class="cc-poster-img h-full w-full object-cover" data-kid="2-4-2-2-6-2-1" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1637272491022-e96d2a20342e?auto=format&w=500&q=80&fit=crop"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-transparent to-transparent" data-kid="2-4-2-2-6-2-2">
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 z-10 p-4" data-kid="2-4-2-2-6-2-3">
-                            <h3 class="text-base font-bold leading-tight" data-kid="2-4-2-2-6-2-3-1">
-                                Nosferatu
-                            </h3>
-                            <div class="mono mt-1.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#A0B0C0]" data-kid="2-4-2-2-6-2-3-2">
-                                <span data-kid="2-4-2-2-6-2-3-2-1">
-                                    2024
-                                </span>
-                                <span data-kid="2-4-2-2-6-2-3-2-2">
-                                    ·
-                                </span>
-                                <span data-kid="2-4-2-2-6-2-3-2-3">
-                                    Terror
-                                </span>
-                                <span class="ml-auto text-[#f1fa8c]" data-kid="2-4-2-2-6-2-3-2-4">
-                                    ★ 4.3
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none" data-kid="2-4-2-2-6-2-4">
-                            <div class="flex gap-1 text-base" data-kid="2-4-2-2-6-2-4-1">
-                                <i class="ti ti-star" data-kid="2-4-2-2-6-2-4-1-1">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-6-2-4-1-2">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-6-2-4-1-3">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-6-2-4-1-4">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-6-2-4-1-5">
-                                </i>
-                            </div>
-                            <p class="mono mt-2 text-[10px] font-bold uppercase leading-tight tracking-wider" data-kid="2-4-2-2-6-2-4-2">
-                                Necesitas una cuenta → Regístrate
-                            </p>
-                            <button class="mono mt-4 w-full max-w-[200px] rounded-md bg-gradient-to-r from-[#FF007F] to-[#B000FF] py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF007F]/20 hover:scale-105 transition-transform" data-kid="2-4-2-2-6-2-4-3">
-                                Calificar ahora
-                            </button>
-                        </div>
-                    </div>
-                </article>
-                <!-- 7 -->
-                <article class="cc-poster reveal parallax-a group relative overflow-hidden rounded-2xl border border-white/10 lg:mt-8" data-kid="2-4-2-2-7" data-name="small poster card 7">
-                    <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset" data-kid="2-4-2-2-7-1">
-                    </div>
-                    <div class="relative aspect-[2/3] w-full h-full overflow-hidden" data-kid="2-4-2-2-7-2">
-                        <img alt="Póster de Arcane T2 — nagato yuki on Unsplash" class="cc-poster-img h-full w-full object-cover" data-kid="2-4-2-2-7-2-1" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1705510144116-cc4d88838b14?auto=format&w=500&q=80&fit=crop"/>
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-transparent to-transparent" data-kid="2-4-2-2-7-2-2">
-                        </div>
-                        <div class="absolute left-3 top-3" data-kid="2-4-2-2-7-2-3">
-                            <span class="mono rounded-full bg-[#B000FF] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider" data-kid="2-4-2-2-7-2-3-1">
-                                Serie
-                            </span>
-                        </div>
-                        <div class="absolute inset-x-0 bottom-0 z-10 p-4" data-kid="2-4-2-2-7-2-4">
-                            <h3 class="text-base font-bold leading-tight" data-kid="2-4-2-2-7-2-4-1">
-                                Arcane T2
-                            </h3>
-                            <div class="mono mt-1.5 flex items-center gap-2 text-[10px] uppercase tracking-wider text-[#A0B0C0]" data-kid="2-4-2-2-7-2-4-2">
-                                <span data-kid="2-4-2-2-7-2-4-2-1">
-                                    2024
-                                </span>
-                                <span data-kid="2-4-2-2-7-2-4-2-2">
-                                    ·
-                                </span>
-                                <span data-kid="2-4-2-2-7-2-4-2-3">
-                                    Animación
-                                </span>
-                                <span class="ml-auto text-[#f1fa8c]" data-kid="2-4-2-2-7-2-4-2-4">
-                                    ★ 4.9
-                                </span>
-                            </div>
-                        </div>
-                        <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none" data-kid="2-4-2-2-7-2-5">
-                            <div class="flex gap-1 text-base" data-kid="2-4-2-2-7-2-5-1">
-                                <i class="ti ti-star" data-kid="2-4-2-2-7-2-5-1-1">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-7-2-5-1-2">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-7-2-5-1-3">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-7-2-5-1-4">
-                                </i>
-                                <i class="ti ti-star" data-kid="2-4-2-2-7-2-5-1-5">
-                                </i>
-                            </div>
-                            <p class="mono mt-2 text-[10px] font-bold uppercase leading-tight tracking-wider" data-kid="2-4-2-2-7-2-5-2">
-                                Necesitas una cuenta → Regístrate
-                            </p>
-                            <button class="mono mt-4 w-full max-w-[200px] rounded-md bg-gradient-to-r from-[#FF007F] to-[#B000FF] py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FF007F]/20 hover:scale-105 transition-transform" data-kid="2-4-2-2-7-2-5-3">
-                                Calificar ahora
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
+            
+<div class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5" data-kid="2-4-2-2" data-name="poster grid container">
+    <!-- 1 large feature -->
+    ${sysMovies[0] ? `
+    <article class="cc-poster reveal parallax-a group relative col-span-1 overflow-hidden rounded-2xl border border-white/10 lg:col-span-2 lg:row-span-2" data-kid="2-4-2-2-1" data-name="large feature poster card">
+        <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset"></div>
+        <div class="relative aspect-[2/3] w-full h-full lg:aspect-auto lg:h-full lg:min-h-[520px] overflow-hidden">
+            <img alt="${sysMovies[0].title}" class="cc-poster-img h-full w-full object-cover" decoding="async" loading="lazy" src="${sysMovies[0].image || ''}"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-[#05070A]/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5" data-kid="2-4-2-2-1-2-4" data-name="poster info container">
+                <h3 class="text-xl font-bold leading-tight sm:text-2xl">${sysMovies[0].title}</h3>
+                <div class="mono mt-2 flex items-center gap-3 text-[11px] uppercase tracking-wider text-[#A0B0C0]">
+                    <span>${sysMovies[0].release_year || ''}</span>
+                    <span class="h-1 w-1 rounded-full bg-white/20"></span>
+                    <span class="flex items-center gap-1 text-[#00E5FF]"><i class="ti ti-star-filled"></i> ${(sysMovies[0].rating || 0).toFixed(1)}</span>
+                </div>
+            </div>
+            <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/70 p-6 text-center pointer-events-none opacity-0 transition-opacity duration-300">
+                <span class="mono text-[10px] uppercase tracking-[0.2em] text-[#A0B0C0]">Necesitas una cuenta →</span>
+                <span class="mono mt-1 text-[13px] font-bold uppercase tracking-widest text-white">Regístrate</span>
+                <button class="mono mt-4 rounded bg-[#FF007F]/20 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#FF007F] backdrop-blur-md">Calificar ahora</button>
             </div>
         </div>
-        <!-- infinite poster marquee row -->
-        <div class="cc-marquee-wrap relative mt-14 overflow-hidden py-2" data-kid="2-4-3" data-name="trending marquee container">
-            <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-32 bg-gradient-to-r from-[#05070A] to-transparent" data-kid="2-4-3-1" data-name="fade-left overlay">
-            </div>
-            <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-32 bg-gradient-to-l from-[#05070A] to-transparent" data-kid="2-4-3-2" data-name="fade-right overlay">
-            </div>
-            <div class="cc-marquee-track cc-marquee-slow gap-4" data-kid="2-4-3-3" data-name="marquee track">
-                <div class="flex shrink-0 gap-4 pr-4" data-kid="2-4-3-3-1" data-name="poster set 1">
-                    <img alt="Póster en tendencia — Mikhail Nilov on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-1" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7662480/pexels-photo-7662480.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="Póster en tendencia — Mikhail Nilov on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-2" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8108092/pexels-photo-8108092.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="Póster en tendencia — Cris Ramos on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-3" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30812871/pexels-photo-30812871.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="Póster en tendencia — AINNNEK on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-4" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/26178754/pexels-photo-26178754.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="Póster en tendencia — cottonbro studio on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-5" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8717531/pexels-photo-8717531.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="Póster en tendencia — Ahmet Mert on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-6" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/33835255/pexels-photo-33835255.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="Póster en tendencia — Mikhail Nilov on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-7" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7671968/pexels-photo-7671968.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="Póster en tendencia — Quý Nguyễn on Pexels" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70 hover:opacity-100" data-kid="2-4-3-3-1-8" data-name="trending poster" decoding="async" loading="lazy" src="https://images.pexels.com/photos/15790206/pexels-photo-15790206.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                </div>
-                <div aria-hidden="true" class="flex shrink-0 gap-4 pr-4" data-kid="2-4-3-3-2" data-name="poster set 2">
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-1" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7662480/pexels-photo-7662480.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-2" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8108092/pexels-photo-8108092.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-3" decoding="async" loading="lazy" src="https://images.pexels.com/photos/30812871/pexels-photo-30812871.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-4" decoding="async" loading="lazy" src="https://images.pexels.com/photos/26178754/pexels-photo-26178754.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-5" decoding="async" loading="lazy" src="https://images.pexels.com/photos/8717531/pexels-photo-8717531.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-6" decoding="async" loading="lazy" src="https://images.pexels.com/photos/33835255/pexels-photo-33835255.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-7" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7671968/pexels-photo-7671968.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
-                    <img alt="" class="h-40 w-28 rounded-lg border border-white/10 object-cover opacity-70" data-kid="2-4-3-3-2-8" decoding="async" loading="lazy" src="https://images.pexels.com/photos/15790206/pexels-photo-15790206.jpeg?auto=compress&cs=tinysrgb&w=300&q=80"/>
+    </article>` : ''}
+
+    <!-- 2 small cards -->
+    ${sysMovies.slice(1, 7).map((m, i) => `
+    <article class="cc-poster reveal parallax-b group relative overflow-hidden rounded-2xl border border-white/10">
+        <div class="cc-poster-ring pointer-events-none absolute inset-0 z-20 rounded-2xl opacity-0 ring-2 ring-[#FF007F] ring-inset"></div>
+        <div class="relative aspect-[2/3] w-full h-full overflow-hidden">
+            <img alt="${m.title}" class="cc-poster-img h-full w-full object-cover" decoding="async" loading="lazy" src="${m.image || ''}"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#05070A] via-[#05070A]/20 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-4">
+                <h3 class="text-sm font-bold sm:text-base">${m.title}</h3>
+                <div class="mono mt-1 flex items-center justify-between text-[10px] uppercase tracking-wider text-[#A0B0C0]">
+                    <span>${m.release_year || ''}</span>
+                    <span class="flex items-center gap-1 text-[#00E5FF]"><i class="ti ti-star-filled text-[10px]"></i> ${(m.rating || 0).toFixed(1)}</span>
                 </div>
             </div>
+            <div class="cc-poster-veil absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#05070A]/80 p-4 text-center pointer-events-none opacity-0 transition-opacity duration-300">
+                <div class="flex gap-0.5 text-[#00E5FF]">
+                    <i class="ti ti-star text-[10px]"></i>
+                    <i class="ti ti-star text-[10px]"></i>
+                    <i class="ti ti-star text-[10px]"></i>
+                    <i class="ti ti-star text-[10px]"></i>
+                    <i class="ti ti-star text-[10px]"></i>
+                </div>
+                <span class="mono mt-2 text-[8px] uppercase tracking-[0.2em] text-[#A0B0C0]">Necesitas una cuenta →</span>
+                <span class="mono mt-0.5 text-[10px] font-bold uppercase tracking-widest text-white">Regístrate</span>
+                <button class="mono mt-3 rounded bg-[#FF007F]/20 px-3 py-1.5 text-[9px] font-bold uppercase tracking-wider text-[#FF007F] backdrop-blur-md">Calificar ahora</button>
+            </div>
+        </div>
+    </article>`).join('')}
+</div>
         </div>
     </section>
     <!-- ============ CÓMO FUNCIONA ============ -->
