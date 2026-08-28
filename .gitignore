@@ -1,5 +1,5 @@
 # Base de datos local (generada por server.js al arrancar)
-data/
+#data/
 
 # Sistema / editor
 Thumbs.db
